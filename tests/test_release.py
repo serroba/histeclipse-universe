@@ -27,7 +27,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(json.loads(manifest), {
             "schemaVersion": 1,
             "source": "universe",
-            "release": "1.0.0",
+            "release": "1.0.1",
             "datasets": [{
                 "id": "landmarks",
                 "file": "landmarks.json",
@@ -41,6 +41,8 @@ class ReleaseTests(unittest.TestCase):
         for key in ("credit", "licence", "changes", "units", "model", "accessed"):
             self.assertTrue(self.dataset[key].strip())
         self.assertEqual(len(set(self.dataset["sources"])), 7)
+        for key in self.dataset["sources"]:
+            self.assertIn(f"]({key})", self.dataset["credit"])
         self.assertEqual(len(self.records), 5)
         self.assertEqual(len({row["id"] for row in self.records}), 5)
         for row in self.records:

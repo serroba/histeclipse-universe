@@ -6,7 +6,7 @@ import json
 from math import fsum, sqrt
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 RELEASE = Path(__file__).resolve().parents[1] / "docs" / "releases" / VERSION
 
 # Each redshift is a published measurement. The four other numbers in each record
@@ -71,9 +71,13 @@ def build():
         "schemaVersion": 1,
         "sources": [row[0] for row in OBSERVATIONS] + ["hogg1999Distances", "planck2018Cosmology"],
         "credit": (
-            "Redshifts from Schmidt (1963), Swinbank et al. (2010), Venemans et al. (2012), "
-            "Bunker et al. (2023) and Schouws et al. (2025). Histeclipse calculations "
-            "based on Hogg (1999) and Planck Collaboration (2020)."
+            "Redshifts from [Schmidt 1963](schmidt1963Quasar), "
+            "[Swinbank et al. 2010](swinbank2010Galaxy), "
+            "[Venemans et al. 2012](venemans2012Quasar), "
+            "[Bunker et al. 2023](bunker2023GNz11) and "
+            "[Schouws et al. 2025](schouws2025Jades). "
+            "Histeclipse calculations based on [Hogg 1999](hogg1999Distances) "
+            "and [Planck Collaboration 2020](planck2018Cosmology)."
         ),
         "licence": "none stated",
         "accessed": "2026-12-19",
