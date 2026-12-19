@@ -2,7 +2,7 @@
 
 A small, independent scientific catalogue for [Histeclipse](https://histeclipse.limits.world/). The shared frontend lives in [serroba/histeclipse](https://github.com/serroba/histeclipse). This repository owns the observations, calculations, references and release checks. See [the provider epic](https://github.com/serroba/histeclipse/issues/1895).
 
-[Release 1.1.0](https://serroba.github.io/histeclipse-universe/desi.html) includes a slice of the DESI Bright Galaxy Survey alongside the five distant galaxies and quasars from [1.0.1](https://serroba.github.io/histeclipse-universe/). The DESI selection preserves the original TARGETIDs. The data page lists model assumptions and limits.
+[Release 1.2.0](https://serroba.github.io/histeclipse-universe/desi.html) adds nearby HECATEv2 galaxies, luminous red galaxies and quasars, and a wider view of the DESI Bright Galaxy Survey around the detailed strip from 1.1.0. The strip preserves the original TARGETIDs. The five distant galaxies and quasars from [1.0.1](https://serroba.github.io/histeclipse-universe/) remain available. The data page lists model assumptions and limits.
 
 ## Verify locally
 
@@ -15,7 +15,7 @@ python3 -B -m unittest discover -s tests -v
 
 ## Release policy
 
-Create a new versioned directory for every correction. Keep existing files byte-for-byte unchanged. The script writes the current version with `python3 scripts/build_release.py`. Check the generated files and update the index. Review science, references, permissions and size in the pull request.
+Create a new versioned directory for every correction. Keep existing files byte-for-byte unchanged. Use the build command for the relevant dataset below. Check the generated files and update the index. Review science, references, permissions and size in the pull request.
 
 The public repository uses standard Linux runners and free GitHub Pages. Only the contents of docs are published after checks pass on main. Use a small representative selection of data. No bulk downloads, API keys, runtime service or paid compute are needed.
 
@@ -23,9 +23,39 @@ Verify the public manifest and files over HTTPS with the Histeclipse origin. Pin
 
 No blanket licence is asserted over the source material. Consult the cited publications for their terms.
 
+## Nearby galaxies
+
+We sample 4,096 nearby galaxies using HECATEv2 catalogue distances. See [hecate.md](hecate.md) for the VizieR download, selection rules, sources, licence and limits. The `local.rows` field of `context.json` holds right ascension and declination in degrees and catalogue distance in megaparsecs. The top-level `rows` field holds DESI right ascension and declination in degrees and redshift. The two totals count eligible targets before sampling.
+
 ## DESI DR1
 
-Read the [data credits, cuts and limitations](docs/desi.html) and the [format benchmark](benchmarks/README.md). Source data from the DESI Collaboration, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The published subset selects the North Galactic Cap strip, removes unused columns and orders rows by SHA-256 of the decimal TARGETID. The first 4,096 rows form the overview. The 15 detail tiles contain all 46,207 selected galaxies exactly once. The overview and tiles are alternatives, never additive.
+Read the [data credits, cuts and limitations](docs/desi.html) and the [format benchmark](benchmarks/README.md). Source data from the DESI Collaboration, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+### Wider context in 1.2.0
+
+We sample 12,288 positions from 3,303,659 distinct targets in DESI’s BGS_BRIGHT clustering files across the North and South Galactic Caps. The [six redshift bands](docs/desi.html#context) cover 0.01 ≤ z < 0.4 and leave the detailed strip to its own dataset at z ≥ 0.1. The high sampling fraction in nearby bands helps when zooming in. These samples have different selection functions and cannot measure density from point counts alone.
+
+We also sample [4,096 luminous red galaxies and 8,192 quasars](docs/desi.html#deep) from both Galactic Caps for `deep.json`. These two populations cover 0.4 ≤ z < 0.8 and 0.8 ≤ z < 3.5, respectively. Their `rows` and `quasars.rows` hold the same three quantities as the DESI sample in `context.json`. We use a single hash ranking per population to avoid emphasizing the high-redshift tail.
+
+To reproduce the release, download all six DESI files outside the repository and follow [hecate.md](hecate.md) to save the HECATEv2 TSV as `/tmp/hx-hecate-v2.tsv`. Run these commands from the repository root. The script verifies the [published checksums](https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/dr1_survey_catalogs_dr1_LSS_iron_LSScats_v1.5.sha256sum) before interpreting the fixed FITS format. It compares every byte by default. Use `--build` only for a new version in an absent directory.
+
+```sh
+base=https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5
+curl -fLSs "$base/BGS_BRIGHT_NGC_clustering.dat.fits" -o /tmp/desi-north.fits
+curl -fLSs "$base/BGS_BRIGHT_SGC_clustering.dat.fits" -o /tmp/desi-south.fits
+for tracer in LRG QSO; do
+  curl -fLSs "$base/${tracer}_NGC_clustering.dat.fits" -o "/tmp/${tracer}_NGC.fits"
+  curl -fLSs "$base/${tracer}_SGC_clustering.dat.fits" -o "/tmp/${tracer}_SGC.fits"
+done
+python3 -B -m scripts.context /tmp/desi-north.fits /tmp/desi-south.fits /tmp/hx-hecate-v2.tsv \
+  --lrg /tmp/LRG_NGC.fits /tmp/LRG_SGC.fits --qso /tmp/QSO_NGC.fits /tmp/QSO_SGC.fits
+```
+
+The frontend can fetch the two files separately. The nearby and wider sample uses 442,886 uncompressed bytes, the deeper sample 321,750 bytes. The [1.2.0 manifest](docs/releases/1.2.0/manifest.json) also lists the original datasets unchanged.
+
+### Detailed strip in 1.1.0
+
+The published subset selects the North Galactic Cap strip, removes unused columns and orders rows by SHA-256 of the decimal TARGETID. The first 4,096 rows form the overview. The 15 detail tiles contain all 46,207 selected galaxies exactly once. The overview and tiles are alternatives, never additive.
 
 To compare the committed files with the source, download the single 25,470,720 byte FITS file outside the repository. The extractor checks the exact upstream bytes before interpreting the fixed binary layout. Run it without options to compare every release byte. Use `--build` only for a new version in an absent directory.
 
@@ -39,7 +69,7 @@ With DuckDB installed, add `--parquet /tmp/desi.parquet` to stage the full selec
 
 ## Release history
 
+- [1.2.0](docs/releases/1.2.0/manifest.json) adds nearby HECATEv2 galaxies and DESI galaxies and quasars across both Galactic Caps.
 - [1.1.0](docs/releases/1.1.0/manifest.json) adds the DESI overview and sky and redshift tiles, preserving the landmark bytes.
-
 - 1.0.1 links all seven credits using the Histeclipse source registry. The bracketed names in the credit field refer to the source IDs in parentheses.
 - [1.0.0](docs/releases/1.0.0/manifest.json) is the original release with the same measurements and plain text credits. Rebuild it at commit a130b42.

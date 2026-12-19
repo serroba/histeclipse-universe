@@ -8,15 +8,38 @@
 code{overflow-wrap:anywhere}blockquote{margin:1rem 0;padding-inline-start:1rem;border-inline-start:3px solid #648697}h2{scroll-margin-top:1rem}
 </style>
 <main>
-<small>HISTECLIPSE &nbsp; / &nbsp; <a href="index.html">UNIVERSE</a> &nbsp; / &nbsp; 1.1.0</small>
+<small>HISTECLIPSE &nbsp; / &nbsp; <a href="index.html">UNIVERSE</a> &nbsp; / &nbsp; 1.2.0</small>
 <h1>The cosmic web</h1>
-<p>These points trace 46,207 bright galaxies in a narrow strip of the sky. Each has a measured direction and a redshift from its spectrum. A galaxy’s own motion can affect that redshift, so the distance we infer depends on both the cosmological model and the galaxy’s motion.</p>
-<p><a href="releases/1.1.0/survey.json">Overview and tile index (JSON)</a> · <a href="releases/1.1.0/manifest.json">Release manifest</a> · <a href="#acknowledgments">Acknowledgements</a></p>
-<h2>Data and licence</h2>
+<p>A sample of 4,096 nearby galaxies from HECATEv2 and 12,288 more distant galaxies across the North and South Galactic Caps places a detailed strip of 46,207 galaxies in context. For DESI galaxies we use measured directions and spectroscopic redshifts. A galaxy’s own motion can affect that redshift, so the distance we infer depends on both the cosmological model and the galaxy’s motion.</p>
+<p><a href="releases/1.2.0/context.json">Wider sample (JSON)</a> · <a href="releases/1.2.0/deep.json">Distant galaxies and quasars (JSON)</a> · <a href="releases/1.2.0/survey.json">Overview and tile index (JSON)</a> · <a href="releases/1.2.0/manifest.json">Release manifest</a> · <a href="#acknowledgments">Acknowledgements</a></p>
+<h2 id="local">Nearby galaxies</h2>
+<p>We use published distances from <a href="https://doi.org/10.1093/mnras/stag522">E. Kyritsis et al. (2026), HECATEv2, MNRAS 548, stag522</a>. Data via <a href="https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/548/G522">CDS VizieR J/MNRAS/548/G522</a> (<a href="https://doi.org/10.26093/cds/vizier/bg-h4/rfcc">catalogue DOI</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>On 20 December 2026 Histeclipse selected galaxies with distances of at least 1 and less than 44 megaparsecs, excluded named landmarks already shown, kept every eligible galaxy nearer than 10 megaparsecs, sampled the rest and rounded the fields. The closer galaxies are overrepresented. In the wider sample file, <code>local.rows</code> contains right ascension and declination in J2000 degrees followed by catalogue distance in megaparsecs. See the <a href="https://github.com/serroba/histeclipse-universe/blob/main/hecate.md">selection and distance limitations</a>.</p>
+<h2>DESI data and licence</h2>
 <p>Data from the Dark Energy Spectroscopic Instrument (DESI) Collaboration, <a href="https://data.desi.lbl.gov/doc/releases/dr1/">DR1</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. See DESI Collaboration et al. (2026), <a href="https://doi.org/10.3847/1538-3881/ae4c43">Data Release 1 of the Dark Energy Spectroscopic Instrument</a>, The Astronomical Journal 171, 285.</p>
-<p>Histeclipse selected, sampled and repackaged these data on 19 December 2026. The source is the North Galactic Cap part of the Bright Galaxy Survey in the <a href="https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/">iron v1.5 large-scale structure catalogues</a>, file <a href="https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/BGS_BRIGHT-21.5_NGC_clustering.dat.fits"><code>BGS_BRIGHT-21.5_NGC_clustering.dat.fits</code> (25 MB)</a>.</p>
-<h2>Which galaxies appear?</h2>
-<p>DESI’s catalogue already applies quality and survey masks. The bright sample requires a reliable redshift fit (<code>ZWARN = 0</code> and Δχ² &gt; 40), corrected absolute magnitude <i>M</i><sub>r</sub> &lt; −21.5 and redshift 0.1 &lt; <i>z</i> &lt; 0.4. See <a href="https://doi.org/10.1088/1475-7516/2025/01/125">Ross et al. (2025)</a> and <a href="https://doi.org/10.1088/1475-7516/2025/07/017">DESI 2024 II, sections 3 and 4</a>.</p>
+<h2 id="context">The wider DESI sample</h2>
+<p>Histeclipse selected and repackaged these data on 20 December 2026 from DESI DR1’s Bright Galaxy Survey clustering catalogues for the <a href="https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/BGS_BRIGHT_NGC_clustering.dat.fits">North Galactic Cap</a> and <a href="https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/BGS_BRIGHT_SGC_clustering.dat.fits">South Galactic Cap</a>. The survey covers parts of the sky in both regions.</p>
+<p>Our <a href="https://github.com/serroba/histeclipse-universe/blob/main/scripts/context.py">extraction script</a> keeps targets with 0.01 ≤ <i>z</i> &lt; 0.4 and excludes the three-dimensional region of the detailed strip below. Nearer galaxies along those same sightlines remain eligible. Among 3,303,659 distinct eligible target IDs we keep a fixed number per redshift band so that nearby galaxies remain visible as you zoom.</p>
+<ul>
+<li>0.01 ≤ <i>z</i> &lt; 0.02 · 1,024 positions</li>
+<li>0.02 ≤ <i>z</i> &lt; 0.05 · 2,048 positions</li>
+<li>0.05 ≤ <i>z</i> &lt; 0.1 · 2,048 positions</li>
+<li>0.1 ≤ <i>z</i> &lt; 0.2 · 2,560 positions</li>
+<li>0.2 ≤ <i>z</i> &lt; 0.3 · 2,560 positions</li>
+<li>0.3 ≤ <i>z</i> &lt; 0.4 · 2,048 positions</li>
+</ul>
+<p>Within each band we sort by SHA-256 of the decimal TARGETID in ASCII and take the first records. Each row contains right ascension and declination in ICRS degrees rounded to four decimals and measured redshift rounded to six. Rounding follows selection. The context file omits IDs and weights. The fraction shown varies by distance and differs from the strip, so comparing the density of dots between regions or bands can mislead.</p>
+<h2 id="deep">Luminous red galaxies and quasars</h2>
+<p>On 20 December 2026 Histeclipse drew two further samples from the <a href="https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/">DESI DR1 iron v1.5 clustering catalogues</a> for the North and South Galactic Caps.</p>
+<ul>
+<li>0.4 ≤ <i>z</i> &lt; 0.8 · 4,096 luminous red galaxies out of 1,278,805 eligible targets (<code>LRG_NGC</code>, <code>LRG_SGC</code>).</li>
+<li>0.8 ≤ <i>z</i> &lt; 3.5 · 8,192 quasars out of 1,223,391 eligible targets (<code>QSO_NGC</code>, <code>QSO_SGC</code>).</li>
+</ul>
+<p>For each population, we combine both caps and take the lowest SHA-256 hashes of decimal TARGETIDs without weighting by redshift. Each row gives ICRS right ascension and declination in degrees rounded to four decimals, then measured redshift rounded to five. In <code>deep.json</code>, <code>rows</code> contains the galaxies and <code>quasars.rows</code> the quasars. These samples probe different populations at different depths. Changes in point density at their boundaries reflect the selection. The quasar catalogue stops at <i>z</i> = 3.5, well inside the observable universe.</p>
+<h2 id="strip">The detailed strip</h2>
+<p>Histeclipse selected, sampled and repackaged the strip on 19 December 2026. The source is the North Galactic Cap part of the Bright Galaxy Survey in the <a href="https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/">iron v1.5 large-scale structure catalogues</a>, file <a href="https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/BGS_BRIGHT-21.5_NGC_clustering.dat.fits"><code>BGS_BRIGHT-21.5_NGC_clustering.dat.fits</code> (25 MB)</a>.</p>
+
+<p>DESI’s catalogue already applies quality and survey masks. The strip’s absolute-magnitude-limited sample requires a reliable redshift fit (<code>ZWARN = 0</code> and Δχ² &gt; 40), corrected absolute magnitude <i>M</i><sub>r</sub> &lt; −21.5 and redshift 0.1 &lt; <i>z</i> &lt; 0.4. See <a href="https://doi.org/10.1088/1475-7516/2025/01/125">Ross et al. (2025)</a> and <a href="https://doi.org/10.1088/1475-7516/2025/07/017">DESI 2024 II, sections 3 and 4</a>.</p>
 <p>Our <a href="https://github.com/serroba/histeclipse-universe/blob/main/scripts/desi.py">extraction script</a> keeps all catalogue entries within the following bounds. Each interval includes its lower edge and excludes its upper edge.</p>
 <ul>
 <li>Right ascension from 130° to 230°, split every 20°.</li>
