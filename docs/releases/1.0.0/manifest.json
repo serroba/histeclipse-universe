@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "source": "universe",
+  "release": "1.0.0",
+  "datasets": [
+    {
+      "id": "landmarks",
+      "file": "landmarks.json",
+      "bytes": 2159,
+      "sha256": "ef47e660f2c5b0f32e47bc6924398aa0e8b63985c84de2096eaacb20b6ad8ca9"
+    }
+  ]
+}
