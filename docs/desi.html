@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histeclipse Universe · The cosmic web · DESI DR1</title>
+<style>
+:root{color-scheme:light dark;font:1rem/1.6 system-ui,sans-serif}body{max-width:44rem;margin:4vw auto;padding:1rem}h1,h2{line-height:1.15}h2{margin-top:2rem}li{margin:.65rem 0}a{color:light-dark(#075875,#67ded7)}small{letter-spacing:.08em}
+code{overflow-wrap:anywhere}blockquote{margin:1rem 0;padding-inline-start:1rem;border-inline-start:3px solid #648697}h2{scroll-margin-top:1rem}
+</style>
+<main>
+<small>HISTECLIPSE &nbsp; / &nbsp; <a href="index.html">UNIVERSE</a> &nbsp; / &nbsp; 1.1.0</small>
+<h1>The cosmic web</h1>
+<p>These points trace 46,207 bright galaxies in a narrow strip of the sky. Each has a measured direction and a redshift from its spectrum. A galaxy’s own motion can affect that redshift, so the distance we infer depends on both the cosmological model and the galaxy’s motion.</p>
+<p><a href="releases/1.1.0/survey.json">Overview and tile index (JSON)</a> · <a href="releases/1.1.0/manifest.json">Release manifest</a> · <a href="#acknowledgments">Acknowledgements</a></p>
+<h2>Data and licence</h2>
+<p>Data from the Dark Energy Spectroscopic Instrument (DESI) Collaboration, <a href="https://data.desi.lbl.gov/doc/releases/dr1/">DR1</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. See DESI Collaboration et al. (2026), <a href="https://doi.org/10.3847/1538-3881/ae4c43">Data Release 1 of the Dark Energy Spectroscopic Instrument</a>, The Astronomical Journal 171, 285.</p>
+<p>Histeclipse selected, sampled and repackaged these data on 19 December 2026. The source is the North Galactic Cap part of the Bright Galaxy Survey in the <a href="https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/">iron v1.5 large-scale structure catalogues</a>, file <a href="https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/BGS_BRIGHT-21.5_NGC_clustering.dat.fits"><code>BGS_BRIGHT-21.5_NGC_clustering.dat.fits</code> (25 MB)</a>.</p>
+<h2>Which galaxies appear?</h2>
+<p>DESI’s catalogue already applies quality and survey masks. The bright sample requires a reliable redshift fit (<code>ZWARN = 0</code> and Δχ² &gt; 40), corrected absolute magnitude <i>M</i><sub>r</sub> &lt; −21.5 and redshift 0.1 &lt; <i>z</i> &lt; 0.4. See <a href="https://doi.org/10.1088/1475-7516/2025/01/125">Ross et al. (2025)</a> and <a href="https://doi.org/10.1088/1475-7516/2025/07/017">DESI 2024 II, sections 3 and 4</a>.</p>
+<p>Our <a href="https://github.com/serroba/histeclipse-universe/blob/main/scripts/desi.py">extraction script</a> keeps all catalogue entries within the following bounds. Each interval includes its lower edge and excludes its upper edge.</p>
+<ul>
+<li>Right ascension from 130° to 230°, split every 20°.</li>
+<li>Declination from −5° to +5°.</li>
+<li>Redshift from 0.1 to 0.4, split every 0.1.</li>
+</ul>
+<p>The 15 tiles divide the selected records without overlap. The overview takes the first 4,096 records after sorting by the SHA-256 digest of each decimal target ID in ASCII. This gives a reproducible sample throughout the strip.</p>
+<p>Each row retains four <a href="https://desidatamodel.readthedocs.io/en/latest/DESI_ROOT/survey/catalogs/RELEASE/LSS/SPECPROD/LSScats/VERSION/data_clustering.html">DESI fields</a> in order. The 64-bit <code>TARGETID</code> stays exact as text. <code>RA</code> and <code>DEC</code> give the direction in ICRS degrees. <code>Z</code> is the dimensionless redshift measured by Redrock.</p>
+<p>Point counts are unweighted. Survey coverage, the brightness cut, fibre assignment and sampling can all leave apparent gaps. A blank patch alone cannot establish a cosmic void. Measuring clustering would require the survey masks, weights and matching random catalogues.</p>
+<h2 id="acknowledgments">DESI acknowledgements</h2>
+<p>From the <a href="https://data.desi.lbl.gov/doc/acknowledgments/">DESI data licence and acknowledgements</a>.</p>
+<blockquote>
+<p>This research used data obtained with the Dark Energy Spectroscopic Instrument (DESI).
+DESI construction and operations is managed by the Lawrence Berkeley National Laboratory.
+This material is based upon work supported by the <a href="https://www.energy.gov">U.S. Department of Energy</a>, Office of Science, Office of High-Energy Physics, under Contract No. DE–AC02–05CH11231, and by the National Energy Research Scientific Computing Center, a DOE Office of Science User Facility under the same contract.
+Additional support for DESI was provided by the <a href="https://www.nsf.gov">U.S. National Science Foundation</a> (NSF), Division of Astronomical Sciences under Contract No. AST-0950945 to the NSF’s National Optical-Infrared Astronomy Research Laboratory;
+the <a href="https://stfc.ukri.org">Science and Technology Facilities Council of the United Kingdom</a>;
+the <a href="https://www.moore.org">Gordon and Betty Moore Foundation</a>;
+the <a href="https://www.hsfoundation.org">Heising-Simons Foundation</a>;
+the <a href="https://www.cea.fr">French Alternative Energies and Atomic Energy Commission</a> (CEA);
+the <a href="https://secihti.mx/">National Council of Humanities, Science and Technology of Mexico</a> (CONAHCYT);
+the <a href="https://www.mineco.gob.es">Ministry of Science and Innovation of Spain</a> (MICINN),
+and by the DESI Member Institutions: <a href="https://www.desi.lbl.gov/collaborating-institutions">www.desi.lbl.gov/collaborating-institutions</a>.
+The DESI collaboration is honored to be permitted to conduct scientific research on I’oligam Du’ag (Kitt Peak), a mountain with particular significance to the <a href="https://www.tonation-nsn.gov/">Tohono O’odham Nation</a>. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the U.S. National Science Foundation, the U.S. Department of Energy, or any of the listed funding agencies.</p>
+</blockquote>
+</main>
+</html>

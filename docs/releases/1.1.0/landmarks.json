@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    "schmidt1963Quasar",
+    "swinbank2010Galaxy",
+    "venemans2012Quasar",
+    "bunker2023GNz11",
+    "schouws2025Jades",
+    "hogg1999Distances",
+    "planck2018Cosmology"
+  ],
+  "credit": "Redshifts from [Schmidt 1963](schmidt1963Quasar), [Swinbank et al. 2010](swinbank2010Galaxy), [Venemans et al. 2012](venemans2012Quasar), [Bunker et al. 2023](bunker2023GNz11) and [Schouws et al. 2025](schouws2025Jades). Histeclipse calculations based on [Hogg 1999](hogg1999Distances) and [Planck Collaboration 2020](planck2018Cosmology).",
+  "licence": "none stated",
+  "accessed": "2026-12-19",
+  "changes": "Selected five spectroscopic redshifts. Modelled cosmic age at emission, light travel time and the region’s distances today and at emission.",
+  "units": "Redshift is dimensionless. Gyr means billion years and Gly means billion light-years.",
+  "model": "Flat ΛCDM with H₀ = 67.66 km/s/Mpc, Ωm = 0.3111 and effective Ωr = 0.0000914.",
+  "records": [
+    {
+      "id": "3c-273",
+      "name": "3C 273",
+      "redshift": 0.158,
+      "ageGyr": 11.744,
+      "lookbackGyr": 2.042,
+      "comovingGly": 2.197,
+      "emissionGly": 1.897,
+      "reference": "https://doi.org/10.1038/1971040a0"
+    },
+    {
+      "id": "smm-j2135-0102",
+      "name": "SMM J2135−0102",
+      "redshift": 2.3259,
+      "ageGyr": 2.816,
+      "lookbackGyr": 10.97,
+      "comovingGly": 18.765,
+      "emissionGly": 5.642,
+      "reference": "https://arxiv.org/abs/1003.3674"
+    },
+    {
+      "id": "ulas-j1120-0641",
+      "name": "ULAS J1120+0641",
+      "redshift": 7.0842,
+      "ageGyr": 0.748,
+      "lookbackGyr": 13.037,
+      "comovingGly": 28.833,
+      "emissionGly": 3.567,
+      "reference": "https://arxiv.org/abs/1203.5844"
+    },
+    {
+      "id": "gn-z11",
+      "name": "GN-z11",
+      "redshift": 10.603,
+      "ageGyr": 0.435,
+      "lookbackGyr": 13.351,
+      "comovingGly": 31.837,
+      "emissionGly": 2.744,
+      "reference": "https://arxiv.org/abs/2302.07256"
+    },
+    {
+      "id": "jades-gs-z14-0",
+      "name": "JADES-GS-z14-0",
+      "redshift": 14.1793,
+      "ageGyr": 0.29,
+      "lookbackGyr": 13.496,
+      "comovingGly": 33.745,
+      "emissionGly": 2.223,
+      "reference": "https://arxiv.org/abs/2409.20549"
+    }
+  ]
+}
