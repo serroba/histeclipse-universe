@@ -8,10 +8,23 @@
 code{overflow-wrap:anywhere}blockquote{margin:1rem 0;padding-inline-start:1rem;border-inline-start:3px solid #648697}h2{scroll-margin-top:1rem}
 </style>
 <main>
-<small>HISTECLIPSE &nbsp; / &nbsp; <a href="index.html">UNIVERSE</a> &nbsp; / &nbsp; 1.2.0</small>
+<small>HISTECLIPSE &nbsp; / &nbsp; <a href="index.html">UNIVERSE</a> &nbsp; / &nbsp; 1.3.0</small>
 <h1>The cosmic web</h1>
 <p>A sample of 4,096 nearby galaxies from HECATEv2 and 12,288 more distant galaxies across the North and South Galactic Caps places a detailed strip of 46,207 galaxies in context. For DESI galaxies we use measured directions and spectroscopic redshifts. A galaxy’s own motion can affect that redshift, so the distance we infer depends on both the cosmological model and the galaxy’s motion.</p>
 <p><a href="releases/1.2.0/context.json">Wider sample (JSON)</a> · <a href="releases/1.2.0/deep.json">Distant galaxies and quasars (JSON)</a> · <a href="releases/1.2.0/survey.json">Overview and tile index (JSON)</a> · <a href="releases/1.2.0/manifest.json">Release manifest</a> · <a href="#acknowledgments">Acknowledgements</a></p>
+<p>Release 1.3.0 adds <a href="#tiles">every target in four DESI catalogues</a>, about 9.7 million galaxies and quasars, in sky tiles that a viewer fetches as it zooms in. <a href="releases/1.3.0/manifest.json">1.3.0 manifest</a></p>
+<h2 id="tiles">Every target, in sky tiles</h2>
+<p>On 20 December 2026 Histeclipse repackaged all targets of four <a href="https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/">DESI DR1 iron v1.5 clustering catalogues</a>, North and South Galactic Caps, with our <a href="https://github.com/serroba/histeclipse-universe/blob/main/scripts/tiles.py">tile script</a>. Each file is checked against DESI’s published SHA-256 before it is read.</p>
+<ul>
+<li><code>BGS_BRIGHT</code> · bright galaxies · 0.01 ≤ <i>z</i> ≤ 0.5 · 3,957,865 targets</li>
+<li><code>LRG</code> · luminous red galaxies · 0.4 ≤ <i>z</i> ≤ 1.1 · 2,095,576 more targets</li>
+<li><code>ELG_LOPnotqso</code> · star-forming (emission-line) galaxies · 0.8 ≤ <i>z</i> ≤ 1.6 · 2,431,321 more targets</li>
+<li><code>QSO</code> · quasars · 0.8 ≤ <i>z</i> ≤ 3.5 · 1,223,112 more targets</li>
+</ul>
+<p>A target listed in more than one catalogue appears once, under the first in this order: 43,051 red galaxies, 751 star-forming galaxies and 279 quasars were already listed.</p>
+<p>Each target’s rank is the first eight bytes of the SHA-256 of its decimal TARGETID in ASCII. Level 0 keeps ranks below 1/256 of the range, level 1 the next ones below 1/64, then 1/16, 1/4 and the rest. Every level is therefore a uniform thinning of the whole catalogue: the same fraction everywhere on the sky and at every distance, so no region looks denser because of how we sampled it. Level <i>L</i> is cut into an octree of depth <i>L</i> over right ascension, sin(declination) and ln(<i>z</i>), so a viewer fetches finer levels only for the cells it is close to.</p>
+<p>A tile is a run of little-endian unsigned 16-bit triples: right ascension over 0–360°, sin(declination) over −1 to 1, and ln(<i>z</i>) over ln 0.01 to ln 3.5, each in 65,535 steps, grouped by catalogue. That is 0.0055° on the sky and 0.01% in redshift. The index for each level, <a href="releases/1.3.0/tiles-0.json"><code>tiles-0.json</code></a> to <code>tiles-4.json</code>, lists each tile’s cell, its count per catalogue and its SHA-256. The tiles omit IDs and weights.</p>
+<p>These are four populations with different selections, and DR1’s coverage varies across its footprint. Point counts show where DESI measured, not how dense the universe is. The quasar catalogue stops at <i>z</i> = 3.5.</p>
 <h2 id="local">Nearby galaxies</h2>
 <p>We use published distances from <a href="https://doi.org/10.1093/mnras/stag522">E. Kyritsis et al. (2026), HECATEv2, MNRAS 548, stag522</a>. Data via <a href="https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/548/G522">CDS VizieR J/MNRAS/548/G522</a> (<a href="https://doi.org/10.26093/cds/vizier/bg-h4/rfcc">catalogue DOI</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>On 20 December 2026 Histeclipse selected galaxies with distances of at least 1 and less than 44 megaparsecs, excluded named landmarks already shown, kept every eligible galaxy nearer than 10 megaparsecs, sampled the rest and rounded the fields. The closer galaxies are overrepresented. In the wider sample file, <code>local.rows</code> contains right ascension and declination in J2000 degrees followed by catalogue distance in megaparsecs. See the <a href="https://github.com/serroba/histeclipse-universe/blob/main/hecate.md">selection and distance limitations</a>.</p>

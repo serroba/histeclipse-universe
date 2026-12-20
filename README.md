@@ -17,7 +17,7 @@ python3 -B -m unittest discover -s tests -v
 
 Create a new versioned directory for every correction. Keep existing files byte-for-byte unchanged. Use the build command for the relevant dataset below. Check the generated files and update the index. Review science, references, permissions and size in the pull request.
 
-The public repository uses standard Linux runners and free GitHub Pages. Only the contents of docs are published after checks pass on main. Use a small representative selection of data. No bulk downloads, API keys, runtime service or paid compute are needed.
+The public repository uses standard Linux runners and free GitHub Pages. Only the contents of docs are published after checks pass on main, within a 250 MB budget that CI checks (Pages allows 1 GB; releases are never removed, so leave room for corrections). Large raw catalogues stay outside the repository, in Histeclipse's archive: only filtered products are published. No API keys, runtime service or paid compute are needed.
 
 Verify the public manifest and files over HTTPS with the Histeclipse origin. Pin the SHA-256 of the exact manifest bytes and the release version in the frontend. To roll back, restore the previous frontend pin. The website never follows a moving latest release.
 
@@ -26,6 +26,21 @@ No blanket licence is asserted over the source material. Consult the cited publi
 ## Nearby galaxies
 
 We sample 4,096 nearby galaxies using HECATEv2 catalogue distances. See [hecate.md](hecate.md) for the VizieR download, selection rules, sources, licence and limits. The `local.rows` field of `context.json` holds right ascension and declination in degrees and catalogue distance in megaparsecs. The top-level `rows` field holds DESI right ascension and declination in degrees and redshift. The two totals count eligible targets before sampling.
+
+## Every DESI target in 1.3.0
+
+[Release 1.3.0](docs/releases/1.3.0/manifest.json) carries 1.2.0 byte for byte and adds every distinct target of four DESI DR1 clustering catalogues, about 9.7 million, in five evenly thinned levels of sky tiles (58 MB in 2,266 files). See [the data page](docs/desi.html#tiles) for the ranking, the binary layout and the limits. Each level's index lists its tiles with their SHA-256; the manifest pins the indexes.
+
+The build reads the eight files whole, so they can be streamed from an archive instead of copied. With the files in `$DIR`:
+
+```sh
+f() { echo "$DIR/$1_$2_clustering.dat.fits"; }
+python3 -B -m scripts.tiles \
+  --bgs "$(f BGS_BRIGHT NGC)" "$(f BGS_BRIGHT SGC)" --lrg "$(f LRG NGC)" "$(f LRG SGC)" \
+  --elg "$(f ELG_LOPnotqso NGC)" "$(f ELG_LOPnotqso SGC)" --qso "$(f QSO NGC)" "$(f QSO SGC)"
+```
+
+Without `--build` it compares every byte with the saved release. It takes under two minutes.
 
 ## DESI DR1
 
@@ -69,6 +84,7 @@ With DuckDB installed, add `--parquet /tmp/desi.parquet` to stage the full selec
 
 ## Release history
 
+- [1.3.0](docs/releases/1.3.0/manifest.json) adds every DESI DR1 clustering target in evenly thinned sky tiles.
 - [1.2.0](docs/releases/1.2.0/manifest.json) adds nearby HECATEv2 galaxies and DESI galaxies and quasars across both Galactic Caps.
 - [1.1.0](docs/releases/1.1.0/manifest.json) adds the DESI overview and sky and redshift tiles, preserving the landmark bytes.
 - 1.0.1 links all seven credits using the Histeclipse source registry. The bracketed names in the credit field refer to the source IDs in parentheses.
