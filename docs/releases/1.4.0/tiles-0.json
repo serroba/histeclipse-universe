@@ -1,0 +1,1 @@
+{"schemaVersion":1,"sources":["desiDR1"],"level":0,"divisor":256,"kinds":["BGS_BRIGHT","LRG","ELG_LOPnotqso","QSO"],"encoding":{"ra":[0,360],"sinDec":[-1,1],"lnZ":[-4.605170185988091,1.252762968495368]},"totals":[15449,8317,9497,4700],"chunks":[[0,15449,8317,9497,4700,"effdfc1d944b959cd892b2916ab04736d79c21c08246fc3996474ab868c6bf3e"]]}

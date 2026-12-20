@@ -23,6 +23,16 @@ Verify the public manifest and files over HTTPS with the Histeclipse origin. Pin
 
 No blanket licence is asserted over the source material. Consult the cited publications for their terms.
 
+## The earliest galaxies in 1.4.0
+
+[Release 1.4.0](docs/releases/1.4.0/manifest.json) carries 1.3.0 byte for byte and replaces only `landmarks.json`: the five landmarks of 1.0.1, unchanged, and eleven galaxies whose redshifts above 11 were confirmed by spectrum, from MoM-z14 at 14.44. Each redshift is read from its paper, cited in the credit; the ages and distances are calculated as in 1.0.1. UNCOVER-z13, called tentative by its own paper, is left out. A 2026 re-fit of several of these spectra (Heintz et al., arXiv:2606.30787) gives lower redshifts for some; the release keeps each original paper's value and the frontend shows both.
+
+```sh
+python3 -B -m scripts.landmarks
+```
+
+Without `--build` it compares every byte with the saved release. The copy adds about 65 MB, so the site is now about 139 MB of its 250 MB budget.
+
 ## Nearby galaxies
 
 We sample 4,096 nearby galaxies using HECATEv2 catalogue distances. See [hecate.md](hecate.md) for the VizieR download, selection rules, sources, licence and limits. The `local.rows` field of `context.json` holds right ascension and declination in degrees and catalogue distance in megaparsecs. The top-level `rows` field holds DESI right ascension and declination in degrees and redshift. The two totals count eligible targets before sampling.
