@@ -17,6 +17,13 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Report Pages storage and growth
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then args+=(--base "$BASE"); fi
+          python3 -B -m scripts.site_size --disk-bytes "$(du -sb docs | cut -f1)" "${args[@]}"
       - run: python3 scripts/build_release.py --check
       - run: python3 -B -m unittest discover -s tests -v
       - name: Preserve published files
@@ -26,9 +33,6 @@ jobs:
           if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
             git diff --exit-code --no-renames --diff-filter=MDT "$BASE" HEAD -- docs/releases/
           fi
-      # GitHub Pages publishes up to 1 GB. Releases are never removed, so keep room for corrections.
-      - name: Check the static site budget
-        run: test "$(du -sb docs | cut -f1)" -lt 250000000
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: check
