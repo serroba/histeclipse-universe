@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    "schmidt1963Quasar",
+    "swinbank2010Galaxy",
+    "venemans2012Quasar",
+    "bunker2023GNz11",
+    "schouws2025Jades",
+    "naidu2026MomZ14",
+    "carniani2024Z14",
+    "donnan2026PanZ14",
+    "curtisLake2023Jades",
+    "witstok2025Lya",
+    "deugenio2024Z12",
+    "wang2023Uncover",
+    "zavala2024Ghz2",
+    "arrabalHaro2023",
+    "hogg1999Distances",
+    "planck2018Cosmology"
+  ],
+  "credit": "Redshifts from [Schmidt 1963](schmidt1963Quasar), [Swinbank et al. 2010](swinbank2010Galaxy), [Venemans et al. 2012](venemans2012Quasar), [Bunker et al. 2023](bunker2023GNz11), [Schouws et al. 2025](schouws2025Jades), [Naidu et al. 2026](naidu2026MomZ14), [Carniani et al. 2024](carniani2024Z14), [Donnan et al. 2026](donnan2026PanZ14), [Curtis-Lake et al. 2023](curtisLake2023Jades), [Witstok et al. 2025](witstok2025Lya), [D’Eugenio et al. 2024](deugenio2024Z12), [Wang et al. 2023](wang2023Uncover), [Zavala et al. 2024](zavala2024Ghz2) and [Arrabal Haro et al. 2023](arrabalHaro2023). Histeclipse calculations based on [Hogg 1999](hogg1999Distances) and [Planck Collaboration 2020](planck2018Cosmology).",
+  "licence": "none stated",
+  "accessed": "2026-12-21",
+  "changes": "Selected 16 spectroscopic redshifts. Modelled cosmic age at emission, light travel time and the region’s distances today and at emission.",
+  "units": "Redshift is dimensionless. Gyr means billion years and Gly means billion light-years.",
+  "model": "Flat ΛCDM with H₀ = 67.66 km/s/Mpc, Ωm = 0.3111 and effective Ωr = 0.0000914.",
+  "records": [
+    {
+      "id": "3c-273",
+      "name": "3C 273",
+      "redshift": 0.158,
+      "ageGyr": 11.744,
+      "lookbackGyr": 2.042,
+      "comovingGly": 2.197,
+      "emissionGly": 1.897,
+      "reference": "https://doi.org/10.1038/1971040a0"
+    },
+    {
+      "id": "smm-j2135-0102",
+      "name": "SMM J2135−0102",
+      "redshift": 2.3259,
+      "ageGyr": 2.816,
+      "lookbackGyr": 10.97,
+      "comovingGly": 18.765,
+      "emissionGly": 5.642,
+      "reference": "https://arxiv.org/abs/1003.3674"
+    },
+    {
+      "id": "ulas-j1120-0641",
+      "name": "ULAS J1120+0641",
+      "redshift": 7.0842,
+      "ageGyr": 0.748,
+      "lookbackGyr": 13.037,
+      "comovingGly": 28.833,
+      "emissionGly": 3.567,
+      "reference": "https://arxiv.org/abs/1203.5844"
+    },
+    {
+      "id": "gn-z11",
+      "name": "GN-z11",
+      "redshift": 10.603,
+      "ageGyr": 0.435,
+      "lookbackGyr": 13.351,
+      "comovingGly": 31.837,
+      "emissionGly": 2.744,
+      "reference": "https://arxiv.org/abs/2302.07256"
+    },
+    {
+      "id": "jades-gs-z14-0",
+      "name": "JADES-GS-z14-0",
+      "redshift": 14.1793,
+      "ageGyr": 0.29,
+      "lookbackGyr": 13.496,
+      "comovingGly": 33.745,
+      "emissionGly": 2.223,
+      "reference": "https://arxiv.org/abs/2409.20549"
+    },
+    {
+      "id": "mom-z14",
+      "name": "MoM-z14",
+      "redshift": 14.44,
+      "ageGyr": 0.283,
+      "lookbackGyr": 13.503,
+      "comovingGly": 33.857,
+      "emissionGly": 2.193,
+      "reference": "https://doi.org/10.33232/001c.156033"
+    },
+    {
+      "id": "jades-gs-z14-1",
+      "name": "JADES-GS-z14-1",
+      "redshift": 13.9,
+      "ageGyr": 0.298,
+      "lookbackGyr": 13.487,
+      "comovingGly": 33.621,
+      "emissionGly": 2.256,
+      "reference": "https://doi.org/10.1038/s41586-024-07860-9"
+    },
+    {
+      "id": "pan-z14-1",
+      "name": "PAN-z14-1",
+      "redshift": 13.53,
+      "ageGyr": 0.31,
+      "lookbackGyr": 13.476,
+      "comovingGly": 33.451,
+      "emissionGly": 2.302,
+      "reference": "https://doi.org/10.3847/1538-4357/ae5c05"
+    },
+    {
+      "id": "jades-gs-z13-0",
+      "name": "JADES-GS-z13-0",
+      "redshift": 13.2,
+      "ageGyr": 0.321,
+      "lookbackGyr": 13.465,
+      "comovingGly": 33.295,
+      "emissionGly": 2.345,
+      "reference": "https://doi.org/10.1038/s41550-023-01918-w"
+    },
+    {
+      "id": "jades-gs-z13-1-la",
+      "name": "JADES-GS-z13-1-LA",
+      "redshift": 13.01,
+      "ageGyr": 0.327,
+      "lookbackGyr": 13.458,
+      "comovingGly": 33.202,
+      "emissionGly": 2.37,
+      "reference": "https://doi.org/10.1038/s41586-025-08779-5"
+    },
+    {
+      "id": "jades-gs-z12-0",
+      "name": "JADES-GS-z12-0",
+      "redshift": 12.482,
+      "ageGyr": 0.347,
+      "lookbackGyr": 13.439,
+      "comovingGly": 32.934,
+      "emissionGly": 2.443,
+      "reference": "https://doi.org/10.1051/0004-6361/202348636"
+    },
+    {
+      "id": "uncover-z12",
+      "name": "UNCOVER-z12",
+      "redshift": 12.393,
+      "ageGyr": 0.35,
+      "lookbackGyr": 13.435,
+      "comovingGly": 32.887,
+      "emissionGly": 2.456,
+      "reference": "https://doi.org/10.3847/2041-8213/acfe07"
+    },
+    {
+      "id": "ghz2",
+      "name": "GHZ2/GLASS-z12",
+      "redshift": 12.3327,
+      "ageGyr": 0.353,
+      "lookbackGyr": 13.433,
+      "comovingGly": 32.856,
+      "emissionGly": 2.464,
+      "reference": "https://doi.org/10.3847/2041-8213/ad8f38"
+    },
+    {
+      "id": "jades-gs-z11-0",
+      "name": "JADES-GS-z11-0",
+      "redshift": 11.58,
+      "ageGyr": 0.385,
+      "lookbackGyr": 13.401,
+      "comovingGly": 32.438,
+      "emissionGly": 2.579,
+      "reference": "https://doi.org/10.1038/s41550-023-01918-w"
+    },
+    {
+      "id": "maisies-galaxy",
+      "name": "Maisie’s Galaxy",
+      "redshift": 11.416,
+      "ageGyr": 0.393,
+      "lookbackGyr": 13.393,
+      "comovingGly": 32.342,
+      "emissionGly": 2.605,
+      "reference": "https://doi.org/10.1038/s41586-023-06521-7"
+    },
+    {
+      "id": "ceers2-588",
+      "name": "CEERS2_588",
+      "redshift": 11.043,
+      "ageGyr": 0.411,
+      "lookbackGyr": 13.375,
+      "comovingGly": 32.117,
+      "emissionGly": 2.667,
+      "reference": "https://doi.org/10.1038/s41586-023-06521-7"
+    }
+  ]
+}
