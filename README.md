@@ -11,6 +11,12 @@ The current release is [1.5.0](docs/releases/1.5.0/manifest.json). It holds:
 
 Each release carries the one before it byte for byte, except that from 1.5.0 the DESI sky tiles stay in 1.3.0 and later indexes point there. The [data page](https://serroba.github.io/histeclipse-universe/desi.html) lists model assumptions and limits, and the sections below describe each release.
 
+## Bandwidth monitoring
+
+Open the viewer’s [daily Bandwidth run](https://github.com/serroba/histeclipse/actions/workflows/bandwidth.yml) and check the **universe** rows. Ordinary startup should make zero requests here. The Explore → Cosmic web is a repeatable sample. Estimate other sky positions, zooms and catalogue views separately. Run the check again after the viewer adopts a new pin.
+
+Follow the [bandwidth guide](https://github.com/serroba/histeclipse/blob/main/docs/scientific-providers.md#bandwidth-monitoring) for the rolling 30-day Honeycomb query. Filter `bandwidth.site = universe` and report body bytes, measured responses and total observed fetches. Missing sizes are unknown. Browser cache hits can repeat and direct downloads outside the viewer are invisible. Cloudflare only sees the viewer. Keep the provider static and avoid adding analytics scripts, keys or duplicate jobs here.
+
 ## PR storage report
 
 Every pull request gets a **Pages storage** summary in **Checks → Verify and publish**. See the **Report Pages storage and growth** step for the same figures. The job compares every file under `docs/` in the proposed merge with the exact base commit, including retained releases. It lists file counts, signed changes in uncompressed bytes, remaining space, the five largest groups and the five biggest changes including deletions. Git history and monthly bandwidth are separate.
