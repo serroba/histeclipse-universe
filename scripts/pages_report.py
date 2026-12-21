@@ -71,7 +71,7 @@ def compare(base: Site, proposed: Site, budget: int, *, warning: int | None = No
         f"Budget **{budget:,} bytes**." + (f" Warning above {warning:,} bytes." if warning else ""),
     ]
     if overhead:
-        lines.append(f"Headroom reserves {overhead:,} bytes for directories and the strict upper bound.")
+        lines.append(f"Reserved for directory overhead and the strict upper bound: {overhead:,} B.")
     if same_inputs:
         lines.append("No viewer inputs changed. Both columns use the same build.")
     if not proposed.count:

@@ -91,6 +91,7 @@ class BaseTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()) as log:
             self.assertEqual(check(site, BUDGET - 1, site), 0)
             self.assertIn("0 bytes free", log.getvalue())
+            self.assertIn("1,000 B.", log.getvalue())
             self.assertEqual(check(site, BUDGET, site), 1)
             self.assertEqual(check(site, BUDGET, None), 1)
             with self.assertRaises(ValueError):
