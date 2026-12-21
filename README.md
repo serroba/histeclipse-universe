@@ -11,6 +11,18 @@ The current release is [1.5.0](docs/releases/1.5.0/manifest.json). It holds:
 
 Each release carries the one before it byte for byte, except that from 1.5.0 the DESI sky tiles stay in 1.3.0 and later indexes point there. The [data page](https://serroba.github.io/histeclipse-universe/desi.html) lists model assumptions and limits, and the sections below describe each release.
 
+## PR storage report
+
+Every pull request gets a **Pages storage** summary in **Checks → Verify and publish**. See the **Report Pages storage and growth** step for the same figures. The job compares every file under `docs/` in the proposed merge with the exact base commit, including retained releases. It lists file counts, signed changes in uncompressed bytes, remaining space, the five largest groups and the five biggest changes including deletions. Git history and monthly bandwidth are separate.
+
+Universe enforces the existing `du -sb docs` check on Linux, strictly below 250,000,000 bytes. File totals and growth exclude directory metadata. Free space also reserves the directory bytes and one byte for that strict limit. Reuse earlier immutable tiles by reference when possible. Use [the viewer's placement guide](https://github.com/serroba/histeclipse/blob/main/docs/scientific-providers.md#choosing-where-data-lives) before adding data. Explain significant growth and the remaining budget in the PR.
+
+To compare your working tree with a current local `origin/main` on Linux with Python 3.10+ and GNU du, run
+
+```sh
+python3 -B -m scripts.site_size --base "$(git rev-parse origin/main)" --disk-bytes "$(du -sb docs | cut -f1)"
+```
+
 ## Verify locally
 
 Only Python 3.10+ and the standard library are needed. Both commands run offline.
@@ -34,7 +46,7 @@ No blanket licence is asserted over the source material. Consult the cited publi
 
 [Release 1.5.0](docs/releases/1.5.0/manifest.json) adds the 6dF Galaxy Survey's final redshift catalogue, DR3 (Jones et al. 2009), where DESI DR1 hardly looks: 112,565 galaxies in tiles of their own (`south-0.json` to `south-4.json`). The 8,196 galaxies DESI also measured are left out, matched within 5 arcseconds and 0.002 in redshift. The raw catalogue is kept in Histeclipse's archive. See the [data page](https://serroba.github.io/histeclipse-universe/desi.html#south).
 
-1.5.0 carries 1.4.0's datasets byte for byte except the DESI tile indexes, which gain one field, `release: "1.3.0"`, naming the release that holds their files. Each index still pins every file's SHA-256, so nothing is copied again: 1.5.0 is 11 MB, not 66, and the site is about 151 MB of its 250 MB budget.
+1.5.0 carries 1.4.0's datasets byte for byte except the DESI tile indexes, which gain one field, `release: "1.3.0"`, naming the release that holds their files. Each index still pins every file's SHA-256, so nothing is copied again: 1.5.0 adds about 5.8 MB of files. The published files total about 141 MB of the 250 MB budget before directory overhead.
 
 ```sh
 python3 -B -m scripts.sixdf --sixdf 6dFGSzDR3.txt.gz --bgs BGS_BRIGHT_NGC_clustering.dat.fits BGS_BRIGHT_SGC_clustering.dat.fits
