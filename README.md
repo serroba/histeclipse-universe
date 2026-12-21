@@ -2,7 +2,13 @@
 
 A small, independent scientific catalogue for [Histeclipse](https://histeclipse.limits.world/). The shared frontend lives in [serroba/histeclipse](https://github.com/serroba/histeclipse). This repository owns the observations, calculations, references and release checks. See [the provider epic](https://github.com/serroba/histeclipse/issues/1895).
 
-[Release 1.2.0](https://serroba.github.io/histeclipse-universe/desi.html) adds nearby HECATEv2 galaxies, luminous red galaxies and quasars, and a wider view of the DESI Bright Galaxy Survey around the detailed strip from 1.1.0. The strip preserves the original TARGETIDs. The five distant galaxies and quasars from [1.0.1](https://serroba.github.io/histeclipse-universe/) remain available. The data page lists model assumptions and limits.
+The current release is [1.4.0](docs/releases/1.4.0/manifest.json). It holds:
+- sixteen distant landmarks: the five galaxies and quasars of [1.0.1](https://serroba.github.io/histeclipse-universe/), plus eleven galaxies whose redshifts above 11 were confirmed by spectrum, from MoM-z14 at 14.44;
+- every target in four DESI DR1 catalogues (1.3.0);
+- 4,096 nearby HECATEv2 galaxies (1.2.0);
+- the detailed DESI strip of 1.1.0, with its original TARGETIDs.
+
+Each release carries the one before it byte for byte. The [data page](https://serroba.github.io/histeclipse-universe/desi.html) lists model assumptions and limits, and the sections below describe each release.
 
 ## Verify locally
 
@@ -25,7 +31,7 @@ No blanket licence is asserted over the source material. Consult the cited publi
 
 ## The earliest galaxies in 1.4.0
 
-[Release 1.4.0](docs/releases/1.4.0/manifest.json) carries 1.3.0 byte for byte and replaces only `landmarks.json`: the five landmarks of 1.0.1, unchanged, and eleven galaxies whose redshifts above 11 were confirmed by spectrum, from MoM-z14 at 14.44. Each redshift is read from its paper, cited in the credit; the ages and distances are calculated as in 1.0.1. UNCOVER-z13, called tentative by its own paper, is left out. A 2026 re-fit of several of these spectra (Heintz et al., arXiv:2606.30787) gives lower redshifts for some; the release keeps each original paper's value and the frontend shows both.
+[Release 1.4.0](docs/releases/1.4.0/manifest.json) carries 1.3.0 byte for byte and replaces only `landmarks.json`: the five landmarks of 1.0.1, unchanged, and eleven galaxies whose redshifts above 11 were confirmed by spectrum, from MoM-z14 at 14.44. Each redshift is read from its paper, cited in the credit; the ages and distances are calculated as in 1.0.1. UNCOVER-z13, called tentative by its own paper, is left out. A 2026 preprint (Heintz et al., arXiv:2606.30787, Table 1 column 4) reads redshifts from emission lines, mostly C III], in several of these spectra; most read lower than the published values, which came from the Lyman break or Lyman-α. The release keeps each original paper's value, and the frontend shows both.
 
 ```sh
 python3 -B -m scripts.landmarks
