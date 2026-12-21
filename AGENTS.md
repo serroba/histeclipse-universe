@@ -4,7 +4,11 @@ Start with [the storage epic](https://github.com/serroba/histeclipse/issues/1996
 
 ## Before adding a dataset
 
-Recommend a project for each part. Ask once and wait for confirmation before importing or publishing if the user has not chosen a destination. Include the expected bytes with old versions, requests and monthly traffic, rights, attribution and fallback. Keep raw downloads outside the repositories. Preserve navigation, common numbers and essential maps in the Cloudflare-fronted viewer. Publish optional space data here and Earth detail on [Histeclipse Earth](https://github.com/serroba/histeclipse-earth). Direct Pages traffic bypasses viewer analytics. Never enable paid services or overages without explicit approval and a spending limit.
+Recommend a project for each part. Ask once and wait for confirmation before importing or publishing if the user has not chosen a destination. Include the expected bytes with old versions, requests and monthly traffic, rights, attribution and fallback. Keep raw downloads outside the repositories. Preserve navigation, common numbers and essential maps in the Cloudflare-fronted viewer. Publish optional space data here and Earth detail on [Histeclipse Earth](https://github.com/serroba/histeclipse-earth). Direct Pages traffic bypasses Cloudflare. Never enable paid services or overages without explicit approval and a spending limit.
+
+## Before changing transfer volume
+
+Read [the bandwidth monitor](README.md#bandwidth-monitoring). Check both the daily Explore → Cosmic web sample and observed `bandwidth.site = universe` demand. Include the dates, coverage and estimated 30-day change in the PR. Investigate a failed sample or a forecast of 75 GB per site before expanding. Reduce prefetch or detail and preserve fallback. Never treat absent readings as unused capacity.
 
 ## Storage checks for every PR
 
