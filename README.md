@@ -56,6 +56,10 @@ Pictures separated into layers, for bodies the viewer builds in 3D. They have re
 
 The viewer’s [`scripts/stephans_quintet.py`](https://github.com/serroba/histeclipse/blob/main/scripts/stephans_quintet.py) makes the release from the picture the viewer already holds, the same bytes each time.
 
+[closeup-1.1.0](docs/releases/closeup-1.1.0/manifest.json) adds Andromeda, and carries Stephan’s Quintet unchanged. Three maps lie side by side in one image: old stars (WISE, 3.4 µm), young stars (GALEX, far ultraviolet) and dust (WISE, 12 µm), each turned face on. The surveys' maps are public domain, by way of NASA's [SkyView](https://skyview.gsfc.nasa.gov/). The colours come from [heic1112f](https://esahubble.org/images/heic1112f/) (ESA/Hubble & Digitized Sky Survey 2, acknowledgment: Davide De Martin, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The Digitized Sky Survey behind it is free for scientific, educational and other non-profit use, so keep to that. It adds 70,410 bytes. A visit to Andromeda fetches 69,230 of them in three requests. If they cannot be fetched, the viewer shows its own flat picture.
+
+The viewer’s `scripts/andromeda.py` makes the release from the survey maps and the picture, the same bytes each time. This publication makes use of data products from the Wide-field Infrared Survey Explorer, which is a joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, funded by the National Aeronautics and Space Administration.
+
 ## The southern sky in 1.5.0
 
 [Release 1.5.0](docs/releases/1.5.0/manifest.json) adds the 6dF Galaxy Survey's final redshift catalogue, DR3 (Jones et al. 2009), where DESI DR1 hardly looks: 112,565 galaxies in tiles of their own (`south-0.json` to `south-4.json`). The 8,196 galaxies DESI also measured are left out, matched within 5 arcseconds and 0.002 in redshift. The raw catalogue is kept in Histeclipse's archive. See the [data page](https://serroba.github.io/histeclipse-universe/desi.html#south).

@@ -1,0 +1,1 @@
+{"schemaVersion":1,"source":"universe","release":"closeup-1.1.0","datasets":[{"id":"andromeda","file":"andromeda.json","bytes":1505,"sha256":"84316ae4bbcbcf71cebe1b91a7e7a5797cf7cb53d672135ca2369f5c81da151b"},{"id":"stephans-quintet","file":"stephans-quintet.json","bytes":1180,"sha256":"64c89c1c004e8664256055e595cb9cf638c9e7169bc993a35ae03c9d2a362175"}]}
