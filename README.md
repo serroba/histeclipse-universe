@@ -48,6 +48,14 @@ Verify the public manifest and files over HTTPS with the Histeclipse origin. Pin
 
 No blanket licence is asserted over the source material. Consult the cited publications for their terms.
 
+## Close-ups
+
+Pictures separated into layers, for bodies the viewer builds in 3D. They have releases of their own, `closeup-<version>`, because the viewer pins and fetches them apart from the catalogue, only when someone opens the object. Images are named by their SHA-256 under `docs/releases/objects/`, so a later release can point to them again.
+
+[closeup-1.0.0](docs/releases/closeup-1.0.0/manifest.json) holds Stephan’s Quintet: Webb’s picture [weic2208a](https://esawebb.org/images/weic2208a/) (NASA, ESA, CSA, and STScI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) with the stars and distant galaxies taken out and a layer for each of the five galaxies and the tail. Which galaxy overlapping light belongs to, and what lies behind another, are estimates. It adds 96,393 bytes, and a visit to the object fetches them in three requests. If they cannot be fetched, the viewer shows its own flat picture.
+
+The viewer’s [`scripts/stephans_quintet.py`](https://github.com/serroba/histeclipse/blob/main/scripts/stephans_quintet.py) makes the release from the picture the viewer already holds, the same bytes each time.
+
 ## The southern sky in 1.5.0
 
 [Release 1.5.0](docs/releases/1.5.0/manifest.json) adds the 6dF Galaxy Survey's final redshift catalogue, DR3 (Jones et al. 2009), where DESI DR1 hardly looks: 112,565 galaxies in tiles of their own (`south-0.json` to `south-4.json`). The 8,196 galaxies DESI also measured are left out, matched within 5 arcseconds and 0.002 in redshift. The raw catalogue is kept in Histeclipse's archive. See the [data page](https://serroba.github.io/histeclipse-universe/desi.html#south).
@@ -131,6 +139,7 @@ With DuckDB installed, add `--parquet /tmp/desi.parquet` to stage the full selec
 
 ## Release history
 
+- [closeup-1.0.0](docs/releases/closeup-1.0.0/manifest.json) adds Stephan’s Quintet in layers, apart from the catalogue’s releases.
 - [1.3.0](docs/releases/1.3.0/manifest.json) adds every DESI DR1 clustering target in evenly thinned sky tiles.
 - [1.2.0](docs/releases/1.2.0/manifest.json) adds nearby HECATEv2 galaxies and DESI galaxies and quasars across both Galactic Caps.
 - [1.1.0](docs/releases/1.1.0/manifest.json) adds the DESI overview and sky and redshift tiles, preserving the landmark bytes.
