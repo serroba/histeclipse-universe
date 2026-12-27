@@ -60,6 +60,26 @@ The viewer’s [`scripts/stephans_quintet.py`](https://github.com/serroba/histec
 
 The viewer’s `scripts/andromeda.py` makes the release from the survey maps and the picture, the same bytes each time. This publication makes use of data products from the Wide-field Infrared Survey Explorer, which is a joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, funded by the National Aeronautics and Space Administration.
 
+## The Milky Way's bright stars
+
+[milkyway-1.0.0](docs/releases/milkyway-1.0.0/manifest.json) holds 249,775 stars measured by ESA's Gaia (DR4), out to 10,000 light-years from the Sun. Like the close-ups it is a release of its own, because the viewer fetches it apart from the catalogue, only on the way out to the Galaxy. It adds about 2 MB. A visit to the Galaxy fetches it once, in six requests. If it cannot be fetched, the viewer still has its own nearer stars from Hipparcos.
+
+- **Which stars.** The parallax is at least ten times its stated error, the distance is under 10,000 light-years, and the absolute G magnitude is under 3, with dust not allowed for: five times the Sun's light or more. Of the stars that bright, 97 to 99% of those Gaia places at each distance pass, out to the edge (counted among 4 million sources taken at random). A cut on the parallax alone would pile faint stars up round the Sun.
+- **How they are picked.** About 8.5 million stars qualify. Gaia's `random_index` below 58,500,000 keeps about 1 in 34. Each of the four parts holds a quarter of that range, so any part is a fair sample by itself.
+- **Distances.** One over the parallax, with ESA's [`tentative_parallax_bias`](https://www.cosmos.esa.int/web/gaia/dr4-parallax-bias-correction) taken off it.
+- **Limits.** Stars like the Sun and fainter are left out. Dust hides stars, dims them below the cut and reddens them, so some directions look emptier than they are. Gaia's stated errors are generally 1.05 to 1.3 times too small, so a distance near the edge can be off by a little more than 10%.
+- **Layout.** `stars.json` pins each part in `stars/` by SHA-256 and gives the encoding. A star is eight little-endian bytes: x, y and z (signed 16-bit steps of 10,000 / 32,767 light-years from the Sun, ICRS axes), then absolute magnitude and BP-RP colour (unsigned bytes). `hipparcos` lists the places, counted through the parts in order, of the stars the viewer already draws from Hipparcos, so none is drawn twice.
+
+Gaia data are distributed under [CC BY-NC 3.0 IGO](https://www.cosmos.esa.int/web/gaia-users/license): non-commercial use only. Credit: ESA/Gaia/DPAC. This work has made use of data from the European Space Agency (ESA) mission [Gaia](https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium ([DPAC](https://www.cosmos.esa.int/web/gaia/dpac/consortium)). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement. See [The Gaia mission](https://doi.org/10.1051/0004-6361/201629272) and [Gaia Data Release 4: Content and properties](https://arxiv.org/abs/2612.06191).
+
+The raw rows and their checksums are in Histeclipse's archive. The query is in [`scripts/gaia.py`](scripts/gaia.py). ESA's archive cuts each result at 50,000 rows without saying so and stops a query after a minute, so it was asked in sixteen parts.
+
+```sh
+python3 -B -m scripts.gaia RAW_FOLDER heasarc_hipparcos.tdat.gz
+```
+
+Without `--build` it compares every byte with the saved release.
+
 ## The southern sky in 1.5.0
 
 [Release 1.5.0](docs/releases/1.5.0/manifest.json) adds the 6dF Galaxy Survey's final redshift catalogue, DR3 (Jones et al. 2009), where DESI DR1 hardly looks: 112,565 galaxies in tiles of their own (`south-0.json` to `south-4.json`). The 8,196 galaxies DESI also measured are left out, matched within 5 arcseconds and 0.002 in redshift. The raw catalogue is kept in Histeclipse's archive. See the [data page](https://serroba.github.io/histeclipse-universe/desi.html#south).
@@ -143,6 +163,7 @@ With DuckDB installed, add `--parquet /tmp/desi.parquet` to stage the full selec
 
 ## Release history
 
+- [milkyway-1.0.0](docs/releases/milkyway-1.0.0/manifest.json) adds bright stars measured by Gaia, apart from the catalogue’s releases.
 - [closeup-1.0.0](docs/releases/closeup-1.0.0/manifest.json) adds Stephan’s Quintet in layers, apart from the catalogue’s releases.
 - [1.3.0](docs/releases/1.3.0/manifest.json) adds every DESI DR1 clustering target in evenly thinned sky tiles.
 - [1.2.0](docs/releases/1.2.0/manifest.json) adds nearby HECATEv2 galaxies and DESI galaxies and quasars across both Galactic Caps.
