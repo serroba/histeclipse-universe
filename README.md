@@ -80,6 +80,27 @@ python3 -B -m scripts.gaia RAW_FOLDER heasarc_hipparcos.tdat.gz
 
 Without `--build` it compares every byte with the saved release.
 
+## The stars of Omega Centauri
+
+[clusters-1.0.0](docs/releases/clusters-1.0.0/manifest.json) holds 54,951 stars of the globular cluster Omega Centauri, each measured by Hubble. It is a release of its own, because the viewer fetches it apart from the catalogue, only when someone goes to the cluster. It adds 551,207 bytes, fetched in three requests. If it cannot be fetched, the viewer still shows the cluster's seven fast stars and its story.
+
+- **Which stars.** From [oMEGACat II](https://doi.org/10.3847/1538-4357/ad47f5) (Häberle et al. 2024, 1.4 million stars): those brighter than magnitude 18.5 in Hubble's F625W filter within 265 arcseconds of the centre, as far as the catalogue covers all the way round, and the fainter ones too within 20 arcseconds. Only stars whose motion was measured and is the cluster's own: under 3 thousandths of an arcsecond a year against it.
+- **Measured.** Each star's place on the sky, its motion across it, its light and its colour. 760 motions, mainly of the brightest, are Gaia's, with the cluster's own taken off.
+- **Modelled: how deep each lies.** How far a star is in front of the centre or behind it was not measured. The cluster is taken as round, its stars thinning out with distance as their counts on the sky do, and each star is put in front or behind at random as often as that model has stars there.
+- **Left out.** The seven fast stars of [Häberle et al. (2024, Nature)](https://doi.org/10.1038/s41586-024-07511-z), which the viewer draws from that paper's table, and the cluster past 265 arcseconds.
+- **The centre** is where that paper finds that a black hole of 8,200 Suns would do to hold the fast stars, about 0.4 arcseconds from the cluster's own centre.
+- **Layout.** `omega-centauri.json` pins `omega-centauri/stars.bin` by SHA-256 and gives the encoding. A star is ten little-endian bytes: east, north and away (signed 16-bit steps of 265 / 32,767 arcseconds), motion east and north (signed bytes of 0.03 thousandths of an arcsecond a year), then F625W magnitude and F435W−F625W colour (unsigned bytes). The stars are in a random order, so the first few are a fair sample.
+
+The catalogue is [CC BY 4.0](https://doi.org/10.5281/zenodo.11104046). Gaia's motions are ESA's, [CC BY-NC 3.0 IGO](https://www.cosmos.esa.int/web/gaia-users/license): non-commercial use only. Credit: ESA/Gaia/DPAC. Based on observations made with the NASA/ESA Hubble Space Telescope.
+
+The three raw tables and their checksums are for Histeclipse's archive, not this repository.
+
+```sh
+python3 -B scripts/omega_centauri.py RAW_FOLDER
+```
+
+Without `--build` it works the files out again and prints the manifest's SHA-256, to compare with the saved release.
+
 ## The southern sky in 1.5.0
 
 [Release 1.5.0](docs/releases/1.5.0/manifest.json) adds the 6dF Galaxy Survey's final redshift catalogue, DR3 (Jones et al. 2009), where DESI DR1 hardly looks: 112,565 galaxies in tiles of their own (`south-0.json` to `south-4.json`). The 8,196 galaxies DESI also measured are left out, matched within 5 arcseconds and 0.002 in redshift. The raw catalogue is kept in Histeclipse's archive. See the [data page](https://serroba.github.io/histeclipse-universe/desi.html#south).
@@ -163,6 +184,7 @@ With DuckDB installed, add `--parquet /tmp/desi.parquet` to stage the full selec
 
 ## Release history
 
+- [clusters-1.0.0](docs/releases/clusters-1.0.0/manifest.json) adds the stars of Omega Centauri measured by Hubble, apart from the catalogue’s releases.
 - [milkyway-1.0.0](docs/releases/milkyway-1.0.0/manifest.json) adds bright stars measured by Gaia, apart from the catalogue’s releases.
 - [closeup-1.0.0](docs/releases/closeup-1.0.0/manifest.json) adds Stephan’s Quintet in layers, apart from the catalogue’s releases.
 - [1.3.0](docs/releases/1.3.0/manifest.json) adds every DESI DR1 clustering target in evenly thinned sky tiles.
