@@ -17,3 +17,5 @@ Read [the PR storage report](README.md#pr-storage-report) in the **Verify and pu
 ## Release order
 
 Run [the offline checks](README.md#verify-locally), open a PR and wait for verification before merging. Use a fresh release version. After Pages publishes it, verify HTTPS, CORS and digests before changing the viewer pin. Keep the old version usable for rollback. Update these guides and the epic when the plan changes.
+
+The [Apollo close-ups](README.md#apollo-landing-sites) serve photographs, hardware labels and route overlays separately. Keep the images aligned at native dimensions. LROC Featured Sites permits credited educational use. Keep NASA/GSFC/Intuitive Machines credit visible and retain NASA / Alan Bean on the ground photograph.

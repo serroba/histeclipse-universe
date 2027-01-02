@@ -192,3 +192,11 @@ With DuckDB installed, add `--parquet /tmp/desi.parquet` to stage the full selec
 - [1.1.0](docs/releases/1.1.0/manifest.json) adds the DESI overview and sky and redshift tiles, preserving the landmark bytes.
 - 1.0.1 links all seven credits using the Histeclipse source registry. The bracketed names in the credit field refer to the source IDs in parentheses.
 - [1.0.0](docs/releases/1.0.0/manifest.json) is the original release with the same measurements and plain text credits. Rebuild it at commit a130b42.
+
+## Apollo landing sites
+
+[apollo-1.0.0](docs/releases/apollo-1.0.0/manifest.json) carries the six crewed landing sites and Alan Bean’s photograph of Conrad at Surveyor 3. The viewer requests a photograph only when chosen. The hardware labels and available walking routes are separate images registered to the 500 m wide orbital views. The date on a view is the UTC observation date. Routes interpret the image. A single bootprint is too small to resolve.
+
+Credit the [LROC Featured Sites](https://lroc.im-ldi.com/featured_sites) images and overlays to **NASA/GSFC/Intuitive Machines**. [Educational use with credit](https://lroc.im-ldi.com/about/terms) is permitted. Commercial reuse requires permission. [NASA / Alan Bean](https://www.nasa.gov/image-article/astronauts-pay-visit-surveyor-3/) supplied AS12-48-7134 under [NASA’s media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).
+
+The [source list](scripts/apollo.json) records the URL, archive filename, checksum, frame and date. Retrieve those inputs outside the repository. Run `python3 -B -m scripts.apollo /path/to/archive` with cwebp 1.6.0 to verify the losslessly encoded WebP files. For a new release update the version, source list and access date, then use `--build`. Keep old releases and shared objects.
