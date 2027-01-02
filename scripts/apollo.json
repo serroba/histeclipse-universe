@@ -1,0 +1,158 @@
+[
+  {
+    "id": "apollo-11",
+    "record": "https://lroc.im-ldi.com/featured_sites/apollo-11/flip-book",
+    "frame": "M111443315R",
+    "date": "2009-10-29",
+    "image": {
+      "file": "11-M111443315R.jpg",
+      "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/11/M111443315R.jpg",
+      "sha256": "2dc12ea0b1fab19729163c532e883bd82e1eaaaf1d240288204d4e67ae85d1aa"
+    },
+    "layers": [
+      {
+        "label": "Hardware",
+        "file": "11-flip_hardware.png",
+        "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/11/flip_hardware.png",
+        "sha256": "cf97458e6b95d1c57ffe1238fcb9e1edb3a2b0c57d888415071827e441f22cd3"
+      },
+      {
+        "label": "EVA 1",
+        "file": "11-flip_EVA1.png",
+        "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/11/flip_EVA1.png",
+        "sha256": "72d5a33757208a3fc2125728f08f7274a70437b3ff6d2fdf80f6077d62d634a7"
+      }
+    ]
+  },
+  {
+    "id": "apollo-12",
+    "record": "https://lroc.im-ldi.com/featured_sites/apollo-12/flip-book",
+    "frame": "M175428601R",
+    "date": "2011-11-08",
+    "image": {
+      "file": "12-M175428601R.jpg",
+      "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/12/M175428601R.jpg",
+      "sha256": "d3816399e32e4d63bf1469bffd67912f60bc87913a788e420a8a2c9d6b7695f9"
+    },
+    "layers": [
+      {
+        "label": "Hardware",
+        "file": "12-flip_hardware.png",
+        "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/12/flip_hardware.png",
+        "sha256": "c9b7a0d01bbcb119a0c2951b82b460747a1c82d25279f7e82b780426144c1037"
+      },
+      {
+        "label": "EVA 1",
+        "file": "12-flip_EVA1.png",
+        "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/12/flip_EVA1.png",
+        "sha256": "d48c3298e6e12be0e0730e443b063dc301c77d5cf982a1bd2f15c107d960f152"
+      },
+      {
+        "label": "EVA 2",
+        "file": "12-flip_EVA2.png",
+        "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/12/flip_EVA2.png",
+        "sha256": "ca57cc6a814b30032dec4e8a7342b39103df0640d7f2bf52ec99dee2e227cc75"
+      }
+    ]
+  },
+  {
+    "id": "apollo-14",
+    "record": "https://lroc.im-ldi.com/featured_sites/apollo-14/flip-book",
+    "frame": "M150633128L",
+    "date": "2011-01-25",
+    "image": {
+      "file": "14-M150633128L.jpg",
+      "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/14/M150633128L.jpg",
+      "sha256": "09b6b209bf7068f2c93bd30875143254adb4889b0c7e351ab9354ac60835479d"
+    },
+    "layers": [
+      {
+        "label": "Hardware",
+        "file": "14-flip_hardware.png",
+        "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/14/flip_hardware.png",
+        "sha256": "82bd68e2290a9c2f9dc67d897888064dd44d564e8af2269b8ccbb64596c9c52c"
+      },
+      {
+        "label": "EVA 1",
+        "file": "14-flip_EVA1.png",
+        "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/14/flip_EVA1.png",
+        "sha256": "e5c1a1eb72aeb44a75ac281bf410594b452cb291334c63565d7c4cbda12f16ea"
+      },
+      {
+        "label": "EVA 2",
+        "file": "14-flip_EVA2.png",
+        "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/14/flip_EVA2.png",
+        "sha256": "ade4e71a80691f64cf80811dd103b692d877e4b949a0ecab57559419a76a1682"
+      }
+    ]
+  },
+  {
+    "id": "apollo-15",
+    "record": "https://lroc.im-ldi.com/featured_sites/apollo-15/flip-book",
+    "frame": "M122184104R",
+    "date": "2010-03-02",
+    "image": {
+      "file": "15-M122184104R.jpg",
+      "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/15/M122184104R.jpg",
+      "sha256": "3bb7fcb3cc033b984e7d674deeb5bf48d47b19a11cdc1ce4bfc3ea9dbbc8046a"
+    },
+    "layers": [
+      {
+        "label": "Hardware",
+        "file": "15-flip_hardware.png",
+        "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/15/flip_hardware.png",
+        "sha256": "490b7d407982cd0f8209738d9c41e3d0c1143c16e68d354d3c70af9856b2ecdc"
+      }
+    ]
+  },
+  {
+    "id": "apollo-16",
+    "record": "https://lroc.im-ldi.com/featured_sites/apollo-16/flip-book",
+    "frame": "M129187331L",
+    "date": "2010-05-22",
+    "image": {
+      "file": "16-M129187331L.jpg",
+      "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/16/M129187331L.jpg",
+      "sha256": "5b959b7a481c68e136061eb1a9d6f152e475d9aa37d623c8d92d3cb6af24929f"
+    },
+    "layers": [
+      {
+        "label": "Hardware",
+        "file": "16-flip_hardware.png",
+        "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/16/flip_hardware.png",
+        "sha256": "7683753c21aeb53df5b2c9f623a31d563947dd83e343932caecffe06050edecc"
+      }
+    ]
+  },
+  {
+    "id": "apollo-17",
+    "record": "https://lroc.im-ldi.com/featured_sites/apollo-17/flip-book",
+    "frame": "M168000580R",
+    "date": "2011-08-14",
+    "image": {
+      "file": "17-M168000580R.jpg",
+      "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/17/M168000580R.jpg",
+      "sha256": "0aaea26cedc1a8604bcc665657e1df979fe36f3e7146c66ceaaa1c7a5c5a3b97"
+    },
+    "layers": [
+      {
+        "label": "Hardware",
+        "file": "17-flip_hardware.png",
+        "url": "https://lroc.im-ldi.com/data/support/featured_sites/Apollo/17/flip_hardware.png",
+        "sha256": "b449786ff04eb032840ed2b9a3a7845657070c71d90c6e4f1002280c49e41815"
+      }
+    ]
+  },
+  {
+    "id": "surveyor",
+    "record": "https://www.nasa.gov/image-article/astronauts-pay-visit-surveyor-3/",
+    "frame": "AS12-48-7134",
+    "date": "1969-11-20",
+    "image": {
+      "file": "AS12-48-7134.jpg",
+      "url": "https://www.nasa.gov/wp-content/uploads/2023/03/as12-48-7134_0.jpg",
+      "sha256": "af85322e8c9187bfd52cfb9146852c751c6a7d7a6f9f3afb1601352e18905a83"
+    },
+    "layers": []
+  }
+]
